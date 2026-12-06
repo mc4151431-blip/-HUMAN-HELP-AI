@@ -186,6 +186,18 @@ const q=document.getElementById("question").value.trim();
 const a=document.getElementById("answer");
 if(!q){a.textContent="Please describe what help you need.";return;}
 a.textContent="If you are in immediate danger, contact local emergency services now. This demo does not have a connected AI service yet. Please use the emergency services and location sharing options above.";
+}function saveContact(){
+  const phone = prompt("Enter trusted phone number:");
+
+  if(!phone) return;
+
+  if(!/^\+?[0-9]{7,15}$/.test(phone)){
+    alert("Invalid phone number!");
+    return;
+  }
+
+  localStorage.setItem("trustedPhone", phone);
+  alert("Emergency contact saved!");
 }
 </script>
 </body>
