@@ -1,165 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090512">
 <title>HUMAN HELP AI</title>
 <style>
-:root{--bg:#090512;--panel:#181024;--purple:#a52cff;--light:#d6b5ff;--muted:#b9afc6;--border:#54247b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{padding:17px 18px;background:#120b20;border-bottom:1px solid #6520a8;position:sticky;top:0;z-index:5}
-.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font-size:23px;font-weight:900;color:#c58aff}.logo span{color:white}
-.tag{color:#aaa;font-size:11px;margin-top:5px;letter-spacing:1px}
-select,input,textarea{font:inherit}
-select{background:#21142e;color:white;border:1px solid #7542a1;border-radius:9px;padding:10px;max-width:125px}
-main{max-width:720px;margin:auto;padding:17px}
-.center{text-align:center}.welcome{color:var(--light);font-size:14px}
-h2{font-size:20px;margin:8px 0 12px}
-.muted{color:var(--muted);font-size:14px;line-height:1.5}
-.sos{width:148px;height:148px;border-radius:50%;border:5px solid #bd55ff;background:#7900d9;color:white;font-size:26px;font-weight:bold;box-shadow:0 0 35px #9c20ff;display:block;margin:24px auto;cursor:pointer}
-.sos small{font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.item,.card{background:var(--panel);border:1px solid var(--border);border-radius:14px}
-.item{padding:15px 9px;text-align:center;color:white;text-decoration:none;display:block}
-.item span{font-size:26px;display:block}.item b{display:block;margin-top:8px;font-size:14px}
-.card{padding:16px;margin-top:17px}
-button{cursor:pointer}
-.action{background:#8b20d9;border:0;border-radius:9px;padding:12px 14px;color:white;font-weight:bold}
-.secondary{background:#2b1b3a;border:1px solid #7542a1;border-radius:9px;padding:11px;color:white;font-weight:bold}
-input,textarea{width:100%;padding:12px;border-radius:9px;background:#100b1d;border:1px solid #7542a1;color:white;margin:7px 0}
-textarea{min-height:85px;resize:vertical}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.actions button{flex:1}
-.service{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #382347}
-.service:last-child{border:0}.service small{display:block;color:var(--muted);margin-top:4px}
-.call{background:#251235;color:#e8d3ff;text-decoration:none;border:1px solid #7542a1;padding:9px 13px;border-radius:8px;font-weight:bold;white-space:nowrap}
-.output{color:var(--light);font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.note{font-size:12px;color:#b9afc6;line-height:1.5}
-footer{text-align:center;color:#aaa;padding:25px;font-size:12px}
-@media(max-width:390px){.logo{font-size:19px}.grid{gap:8px}.item{padding:13px 6px}}
+:root{--bg:#090512;--panel:#181024;--panel2:#21142e;--purple:#9b35ee;--pink:#e08bff;--muted:#b8aec5;--line:#492568;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211039 0,#090512 48%);color:var(--white);font:15px/1.5 system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#10091dee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:14px 16px}
+.head{max-width:850px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:21px;font-weight:900;letter-spacing:.3px;color:#d19aff}.brand span{color:#fff}.tag{font-size:10px;color:var(--muted);letter-spacing:1.4px}
+select,input,textarea{font:inherit;color:white;background:#100b1d;border:1px solid #67408a;border-radius:10px;padding:11px;width:100%;outline:none}select{width:auto;max-width:120px}textarea{min-height:85px;resize:vertical}
+main{max-width:850px;margin:auto;padding:16px}.hero{text-align:center;padding:22px 8px 12px}.eyebrow{color:var(--pink);font-weight:650}.hero h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:8px 0}.muted{color:var(--muted)}.sos{width:150px;height:150px;border-radius:50%;border:5px solid #d47aff;background:linear-gradient(145deg,#a000fa,#5d00b4);box-shadow:0 0 38px #9228e9aa;color:white;font-size:27px;font-weight:900;margin:18px auto;display:block}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.section{margin:22px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:15px}.tile{text-decoration:none;color:white;text-align:center;display:block}.tile span{font-size:27px;display:block}.tile b{display:block;margin-top:5px}.card{margin:12px 0}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}.btn{border:0;border-radius:10px;padding:12px 14px;background:linear-gradient(100deg,#8b20d9,#b348f2);color:white;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:6px}.btn.secondary{background:#2a1b39;border:1px solid #68418b}.btn.danger{background:#9d204f}.btn.small{padding:8px 11px;font-size:13px}.btn:focus,input:focus,textarea:focus,select:focus{outline:2px solid #d28aff;outline-offset:2px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid .full{grid-column:1/-1}.status{padding:10px;border-radius:10px;background:#241637;color:#e4caff;overflow-wrap:anywhere}.list{padding-left:19px;color:var(--muted)}.call{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #38204d;padding:10px 0}.call:last-child{border:0}.call strong{font-size:17px;color:#e3baff}.smallnote{font-size:12px;color:var(--muted)}.chatlog{min-height:90px;max-height:240px;overflow:auto;padding:10px;background:#100b1d;border:1px solid var(--line);border-radius:10px;margin:10px 0}.bubble{padding:9px 11px;margin:7px 0;border-radius:12px;max-width:92%;white-space:pre-wrap}.bot{background:#2b1940}.user{background:#54217d;margin-left:auto}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 8px}.hidden{display:none!important}
+@media(max-width:520px){main{padding:12px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.grid{gap:8px}.tile{padding:12px 7px}.head{align-items:flex-start}}
 </style>
 </head>
 <body>
-<header>
- <div class="headrow">
-  <div><div class="logo">✦ HUMAN <span>HELP AI</span></div><div class="tag" data-i18n="tag">YOUR SAFETY • OUR PRIORITY</div></div>
-  <select id="language" aria-label="Choose language" onchange="setLanguage(this.value)">
-   <option value="en">English</option><option value="ne">नेपाली</option><option value="hi">हिन्दी</option>
-  </select>
- </div>
-</header>
+<header><div class="head"><div><div class="brand">✦ HUMAN <span>HELP AI</span></div><div class="tag">YOUR SAFETY • OUR PRIORITY</div></div>
+<select id="language" aria-label="Choose language"><option value="en">English</option><option value="ne">नेपाली</option><option value="hi">हिन्दी</option></select></div></header>
 <main>
-<section class="center">
- <p class="welcome" data-i18n="welcome">Welcome to HUMAN HELP AI</p>
- <h2 data-i18n="hero">Help is always near you.</h2>
- <p class="muted" data-i18n="subtitle">One platform. Every helping hand.</p>
- <button class="sos" onclick="sendSOS()">SOS<br><small data-i18n="gethelp">GET HELP</small></button>
- <p style="color:#ff9bce;font-size:13px" data-i18n="sosnote">Emergency help & location sharing</p>
- <p class="note" data-i18n="soswarning">SOS does not automatically alert police or ambulance. It opens your share options after you approve location access.</p>
+<section class="hero">
+<div class="eyebrow" data-i18n="welcome">Welcome to HUMAN HELP AI</div>
+<h1 data-i18n="hero">Help is always near you.</h1>
+<p class="muted" data-i18n="sub">One platform. Every helping hand.</p>
+<button class="sos" id="sos">SOS<br><small style="font-size:12px;font-weight:700" data-i18n="gethelp">GET HELP</small></button>
+<p class="eyebrow" data-i18n="sosnote">Emergency help & location sharing</p>
+<p class="smallnote" data-i18n="soswarn">SOS prepares a message for you to share. It does not automatically alert emergency services.</p>
 </section>
 
-<h2 data-i18n="emergencyservices">Emergency Services</h2>
+<section class="section">
+<h2 data-i18n="emergency">Emergency Services</h2>
 <div class="grid">
- <a class="item" href="tel:102"><span>🏥</span><b data-i18n="medical">Medical / Ambulance</b></a>
- <a class="item" href="tel:100"><span>👮</span><b data-i18n="police">Police Help</b></a>
- <a class="item" href="tel:101"><span>🚒</span><b data-i18n="fire">Fire & Rescue</b></a>
- <a class="item" href="tel:103"><span>🚦</span><b data-i18n="traffic">Traffic Police</b></a>
+<a class="tile" href="tel:102"><span>🏥</span><b data-i18n="medical">Medical / Ambulance</b><small>102</small></a>
+<a class="tile" href="tel:100"><span>👮</span><b data-i18n="police">Police Help</b><small>100</small></a>
+<a class="tile" href="tel:101"><span>🚒</span><b data-i18n="fire">Fire & Rescue</b><small>101</small></a>
+<a class="tile" href="tel:103"><span>🚦</span><b data-i18n="traffic">Traffic Police</b><small>103</small></a>
+<a class="tile" href="tel:1098"><span>🧒</span><b data-i18n="child">Child Helpline</b><small>1098</small></a>
+<a class="tile" href="tel:1145"><span>🫶</span><b data-i18n="women">Women Helpline</b><small>1145</small></a>
 </div>
+<p class="smallnote" data-i18n="emergencynote">Nepal emergency numbers. If you are elsewhere, use your local emergency number.</p>
+</section>
 
-<div class="card">
- <h2 data-i18n="numbers">📞 Nepal Emergency Numbers</h2>
- <div class="service"><div><b data-i18n="police">Police Help</b><small>24/7</small></div><a class="call" href="tel:100">Call 100</a></div>
- <div class="service"><div><b data-i18n="fire">Fire & Rescue</b><small>24/7</small></div><a class="call" href="tel:101">Call 101</a></div>
- <div class="service"><div><b data-i18n="medical">Ambulance</b><small>24/7</small></div><a class="call" href="tel:102">Call 102</a></div>
- <div class="service"><div><b data-i18n="traffic">Traffic Police</b><small>24/7</small></div><a class="call" href="tel:103">Call 103</a></div>
- <div class="service"><div><b data-i18n="women">Women Helpline</b><small>Support line</small></div><a class="call" href="tel:1145">Call 1145</a></div>
- <div class="service"><div><b data-i18n="child">Child Helpline</b><small>Support line</small></div><a class="call" href="tel:1098">Call 1098</a></div>
- <div class="service"><div><b data-i18n="tourist">Tourist Police</b><small>Support line</small></div><a class="call" href="tel:1144">Call 1144</a></div>
- <p class="note" data-i18n="numbernote">Emergency numbers are for Nepal. Availability and response may vary by location. In an emergency, call the relevant service directly.</p>
-</div>
+<section class="card">
+<h2 data-i18n="locationtitle">📍 Share Your Location</h2>
+<p class="muted" data-i18n="locationdesc">Get your current coordinates and share a map link with someone you trust.</p>
+<div class="row"><button class="btn" id="getLocation" data-i18n="getlocation">Get My Location</button><button class="btn secondary" id="shareLocation" data-i18n="sharelocation">Share Location</button></div>
+<p id="locationStatus" class="status" aria-live="polite">Location not requested yet.</p>
+</section>
 
-<div class="card">
- <h2 data-i18n="locationtitle">📍 Share Your Location</h2>
- <p class="muted" data-i18n="locationdesc">Get your current GPS location and share the map link with someone you trust.</p>
- <div class="actions"><button class="action" onclick="getLocation()" data-i18n="getlocation">Get My Location</button><button class="secondary" onclick="shareLocation()" data-i18n="sharelocation">Share Location</button></div>
- <p id="location" class="output" aria-live="polite"></p>
- <p class="note" data-i18n="locationnote">This shares a location snapshot when you tap the button; it is not continuous live tracking.</p>
-</div>
+<section class="card">
+<h2 data-i18n="trusted">☎️ Trusted Emergency Contact</h2>
+<p class="muted" data-i18n="trustdesc">Save a contact on this device. It is not uploaded to a server.</p>
+<div class="formgrid"><input id="contactName" placeholder="Contact name"><input id="contactPhone" type="tel" placeholder="Phone number"></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="saveContact" data-i18n="savecontact">Save Contact</button><a class="btn secondary" id="callContact" href="#" data-i18n="callcontact">Call Contact</a></div>
+<p id="contactStatus" class="smallnote"></p>
+</section>
 
-<div class="card">
- <h2 data-i18n="trustedtitle">📞 Trusted Emergency Contact</h2>
- <p class="muted" data-i18n="trusteddesc">Save a trusted person's number on this device for quick sharing.</p>
- <input id="trustedName" placeholder="Contact name" autocomplete="name">
- <input id="trustedPhone" placeholder="Phone number, e.g. +97798XXXXXXXX" inputmode="tel">
- <div class="actions"><button class="action" onclick="saveContact()" data-i18n="savecontact">Save Contact</button><button class="secondary" onclick="shareSOSContact()" data-i18n="sharealert">Share SOS Alert</button></div>
- <p id="contactStatus" class="output" aria-live="polite"></p>
- <p class="note" data-i18n="privacy">The contact is stored only in this browser on this device. It is not uploaded to a server.</p>
-</div>
+<section class="card">
+<h2 data-i18n="assistant">🤖 HUMAN HELP AI Assistant</h2>
+<p class="muted" data-i18n="assistantdesc">Describe what is happening. This basic offline assistant offers general safety guidance.</p>
+<div id="chatlog" class="chatlog" aria-live="polite"><div class="bubble bot">Hello. Tell me what help you need. If anyone is in immediate danger, call the appropriate emergency number now.</div></div>
+<div class="row"><input id="question" placeholder="Describe your situation..." data-placeholder="question"><button class="btn" id="ask" data-i18n="send">Send</button></div>
+<p class="smallnote" data-i18n="ainote">This is not a live AI service or medical professional. A real AI assistant requires a secure backend and API connection.</p>
+</section>
 
-<div class="card">
- <h2 data-i18n="aititle">🤖 HUMAN HELP AI Assistant</h2>
- <p class="muted" data-i18n="aidesc">Describe what is happening and get basic safety guidance.</p>
- <textarea id="question" data-placeholder="questionplaceholder" placeholder="Describe your emergency..."></textarea>
- <button class="action" onclick="helpMe()" data-i18n="getadvice">Get Safety Guidance</button>
- <p id="answer" class="output" aria-live="polite"></p>
- <p class="note" data-i18n="aidisclaimer">This is a basic offline guidance assistant, not a connected AI model, doctor, police dispatcher or substitute for emergency services.</p>
-</div>
+<section class="card" id="blood">
+<h2 data-i18n="bloodtitle">🩸 Blood Donor / Blood Request</h2>
+<p class="muted" data-i18n="blooddesc">Create a request or register as a donor on this device.</p>
+<div class="formgrid"><input id="bloodName" placeholder="Your name"><select id="bloodGroup"><option value="">Blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select><input id="bloodCity" placeholder="City / location"><input id="bloodPhone" placeholder="Phone number"><select id="bloodType"><option value="request">I need blood</option><option value="donor">I can donate</option></select><textarea id="bloodDetails" class="full" placeholder="Hospital, urgency, or other details"></textarea></div>
+<button class="btn" id="bloodSubmit" style="margin-top:8px" data-i18n="submit">Submit</button><div id="bloodStatus" class="smallnote"></div>
+</section>
 
-<div class="card">
- <h2 data-i18n="mission">🌍 Our Mission</h2>
- <p class="muted" data-i18n="missiontext">HUMAN HELP AI connects people with emergency resources, safety information and helping communities.</p>
-</div>
+<section class="card" id="missing">
+<h2 data-i18n="missingtitle">🔍 Missing Person Report</h2>
+<p class="muted" data-i18n="missingdesc">Record details locally. For urgent cases, contact police immediately.</p>
+<div class="formgrid"><input id="missingName" placeholder="Person's name"><input id="missingAge" type="number" placeholder="Age"><input id="missingPlace" placeholder="Last known location"><input id="missingPhone" placeholder="Your contact number"><textarea id="missingDetails" class="full" placeholder="Description, date/time last seen, clothing, etc."></textarea></div>
+<button class="btn" id="missingSubmit" style="margin-top:8px" data-i18n="submitreport">Save Report</button><div id="missingStatus" class="smallnote"></div>
+</section>
+
+<section class="card" id="shelter">
+<h2 data-i18n="sheltertitle">🏠 Food, Shelter & Nearby Help</h2>
+<p class="muted" data-i18n="shelterdesc">Search nearby services using your area or current location.</p>
+<div class="row"><input id="supportArea" placeholder="Enter city or area"><button class="btn" id="findSupport" data-i18n="findsupport">Find Support</button></div>
+<div class="row" style="margin-top:8px"><a class="btn secondary" id="foodMap" target="_blank" rel="noopener">🍲 Food support map</a><a class="btn secondary" id="shelterMap" target="_blank" rel="noopener">🏠 Shelter map</a></div>
+</section>
+
+<section class="card" id="volunteer">
+<h2 data-i18n="volunteertitle">🤝 Volunteer Registration</h2>
+<p class="muted" data-i18n="volunteerdesc">Save your volunteer interest locally on this device.</p>
+<div class="formgrid"><input id="volName" placeholder="Full name"><input id="volPhone" placeholder="Phone number"><input id="volCity" placeholder="City / location"><select id="volSkill"><option value="">How can you help?</option><option>Medical support</option><option>Food distribution</option><option>Rescue support</option><option>Transport</option><option>Translation</option><option>Other</option></select></div>
+<button class="btn" id="volSubmit" style="margin-top:8px" data-i18n="register">Register Interest</button><div id="volStatus" class="smallnote"></div>
+</section>
+
+<section class="card">
+<h2 data-i18n="privacy">🔐 Privacy & Important Information</h2>
+<ul class="list"><li data-i18n="privacy1">Your saved forms and trusted contact stay in this browser on this device.</li><li data-i18n="privacy2">Forms are not sent to hospitals, police, blood banks, volunteers, or a server.</li><li data-i18n="privacy3">Location is accessed only after you press the location button and grant permission.</li><li data-i18n="privacy4">Do not rely on this website as a replacement for emergency services.</li></ul>
+<button class="btn secondary small" id="clearData" data-i18n="clear">Clear locally saved data</button>
+</section>
+<footer class="footer">HUMAN HELP AI © 2026<br>Made to Help Humanity ❤️<br><span>Emergency numbers shown for Nepal.</span></footer>
 </main>
-<footer>HUMAN HELP AI © 2026<br><span data-i18n="footer">Made to Help Humanity ❤️</span></footer>
-
 <script>
+const $=id=>document.getElementById(id);
+let currentMapLink="";
 const translations={
- en:{
- tag:"YOUR SAFETY • OUR PRIORITY",welcome:"Welcome to HUMAN HELP AI",hero:"Help is always near you.",subtitle:"One platform. Every helping hand.",gethelp:"GET HELP",sosnote:"Emergency help & location sharing",soswarning:"SOS does not automatically alert police or ambulance. It opens your share options after you approve location access.",emergencyservices:"Emergency Services",medical:"Medical / Ambulance",police:"Police Help",fire:"Fire & Rescue",traffic:"Traffic Police",numbers:"📞 Nepal Emergency Numbers",women:"Women Helpline",child:"Child Helpline",tourist:"Tourist Police",numbernote:"Emergency numbers are for Nepal. Availability and response may vary by location. In an emergency, call the relevant service directly.",locationtitle:"📍 Share Your Location",locationdesc:"Get your current GPS location and share the map link with someone you trust.",getlocation:"Get My Location",sharelocation:"Share Location",locationnote:"This shares a location snapshot when you tap the button; it is not continuous live tracking.",trustedtitle:"📞 Trusted Emergency Contact",trusteddesc:"Save a trusted person's number on this device for quick sharing.",savecontact:"Save Contact",sharealert:"Share SOS Alert",privacy:"The contact is stored only in this browser on this device. It is not uploaded to a server.",aititle:"🤖 HUMAN HELP AI Assistant",aidesc:"Describe what is happening and get basic safety guidance.",questionplaceholder:"Describe your emergency...",getadvice:"Get Safety Guidance",aidisclaimer:"This is a basic offline guidance assistant, not a connected AI model, doctor, police dispatcher or substitute for emergency services.",mission:"🌍 Our Mission",missiontext:"HUMAN HELP AI connects people with emergency resources, safety information and helping communities.",footer:"Made to Help Humanity ❤️",contactname:"Contact name",contactphone:"Phone number, e.g. +97798XXXXXXXX",locating:"Getting your location…",locfail:"Could not get location. Allow location access and try again.",saved:"Trusted contact saved on this device.",nosaved:"Please save a trusted contact first.",empty:"Please describe what is happening.",urgent:"If anyone is in immediate danger, call the relevant emergency service now: Police 100, Ambulance 102, Fire 101.\n\n",safety:"Move to a safer public place if possible. Do not confront the person causing danger. Contact someone you trust and share your location.\n\n",medicaladvice:"For serious injury, chest pain, difficulty breathing, heavy bleeding or unconsciousness, call an ambulance (102) immediately. Follow the emergency operator's instructions. Do not delay professional care.\n\n",fireadvice:"If there is a fire, leave the building immediately using a safe exit. Do not use lifts. Call Fire & Rescue (101) from a safe place. Do not re-enter.\n\n",accident:"If this is a road accident, move away from traffic if safe, do not move a seriously injured person unless there is immediate danger, and call 100 or 102.\n\n",general:"Stay calm, move away from immediate danger if possible, and contact local emergency services or a trusted person. Tell responders your exact location and what happened.\n\n",disclaimer:"This basic assistant cannot assess emergencies. Follow professional responders' instructions."
- },
- ne:{
- tag:"तपाईंको सुरक्षा • हाम्रो प्राथमिकता",welcome:"HUMAN HELP AI मा स्वागत छ",hero:"सहयोग सधैँ तपाईंको नजिक।",subtitle:"एउटै प्लेटफर्म, सहयोगका अनेक हात।",gethelp:"सहयोग लिनुहोस्",sosnote:"आपत्कालीन सहयोग र स्थान साझेदारी",soswarning:"SOS ले प्रहरी वा एम्बुलेन्सलाई आफैँ खबर गर्दैन। स्थान अनुमति दिएपछि तपाईंले शेयर विकल्पबाट पठाउन सक्नुहुन्छ।",emergencyservices:"आपत्कालीन सेवाहरू",medical:"स्वास्थ्य / एम्बुलेन्स",police:"प्रहरी सहायता",fire:"दमकल तथा उद्धार",traffic:"ट्राफिक प्रहरी",numbers:"📞 नेपालका आपत्कालीन नम्बर",women:"महिला हेल्पलाइन",child:"बाल हेल्पलाइन",tourist:"पर्यटक प्रहरी",numbernote:"यी नम्बर नेपालका लागि हुन्। सेवा उपलब्धता स्थानअनुसार फरक हुन सक्छ। आपत्कालमा सम्बन्धित सेवामा सिधै फोन गर्नुहोस्।",locationtitle:"📍 आफ्नो स्थान शेयर गर्नुहोस्",locationdesc:"हालको GPS स्थान प्राप्त गरी विश्वासिलो व्यक्तिलाई नक्साको लिंक पठाउनुहोस्।",getlocation:"मेरो स्थान पत्ता लगाउनुहोस्",sharelocation:"स्थान शेयर गर्नुहोस्",locationnote:"बटन थिच्दा त्यसबेलाको स्थान मात्र शेयर हुन्छ; निरन्तर Live Tracking होइन।",trustedtitle:"📞 विश्वासिलो आपत्कालीन सम्पर्क",trusteddesc:"छिटो शेयर गर्न विश्वासिलो व्यक्तिको नम्बर यस उपकरणमा सुरक्षित गर्नुहोस्।",savecontact:"सम्पर्क सुरक्षित गर्नुहोस्",sharealert:"SOS सूचना शेयर गर्नुहोस्",privacy:"सम्पर्क यस उपकरणको ब्राउजरमा मात्र सुरक्षित हुन्छ। सर्भरमा अपलोड हुँदैन।",aititle:"🤖 HUMAN HELP AI सहायक",aidesc:"के भइरहेको छ लेख्नुहोस् र आधारभूत सुरक्षा सुझाव पाउनुहोस्।",questionplaceholder:"आफ्नो समस्या लेख्नुहोस्...",getadvice:"सुरक्षा सुझाव लिनुहोस्",aidisclaimer:"यो आधारभूत अफलाइन सहायक हो। यो वास्तविक AI मोडेल, डाक्टर, प्रहरी डिस्प्याचर वा आपत्कालीन सेवाको विकल्प होइन।",mission:"🌍 हाम्रो उद्देश्य",missiontext:"HUMAN HELP AI ले मानिसहरूलाई आपत्कालीन स्रोत, सुरक्षा जानकारी र सहयोगी समुदायसँग जोड्छ।",footer:"मानवताको सहयोगका लागि ❤️",contactname:"सम्पर्कको नाम",contactphone:"फोन नम्बर, जस्तै +97798XXXXXXXX",locating:"स्थान पत्ता लगाउँदै…",locfail:"स्थान प्राप्त भएन। Location अनुमति दिएर फेरि प्रयास गर्नुहोस्।",saved:"विश्वासिलो सम्पर्क यस उपकरणमा सुरक्षित भयो।",nosaved:"पहिले विश्वासिलो सम्पर्क सुरक्षित गर्नुहोस्।",empty:"कृपया के भइरहेको छ लेख्नुहोस्।",urgent:"कसैलाई तत्काल खतरा छ भने अहिले नै सम्बन्धित सेवामा फोन गर्नुहोस्: प्रहरी 100, एम्बुलेन्स 102, दमकल 101।\n\n",safety:"सम्भव भए सुरक्षित सार्वजनिक स्थानमा जानुहोस्। खतरा उत्पन्न गर्ने व्यक्तिसँग भिडन्त नगर्नुहोस्। विश्वासिलो व्यक्तिलाई सम्पर्क गरी आफ्नो स्थान शेयर गर्नुहोस्।\n\n",medicaladvice:"गम्भीर चोट, छाती दुखाइ, सास फेर्न गाह्रो, धेरै रगत बगेको वा बेहोस भएको अवस्थामा तुरुन्त एम्बुलेन्स 102 मा फोन गर्नुहोस्। अपरेटरको निर्देशन पालना गर्नुहोस्।\n\n",fireadvice:"आगलागी भए सुरक्षित बाटोबाट तुरुन्त भवन बाहिर निस्कनुहोस्। लिफ्ट प्रयोग नगर्नुहोस्। सुरक्षित स्थानबाट दमकल 101 मा फोन गर्नुहोस्। भवनभित्र पुनः नफर्कनुहोस्।\n\n",accident:"सडक दुर्घटना भए सुरक्षित छ भने सडकको आवागमनबाट टाढा जानुहोस्। तत्काल खतरा नभएसम्म गम्भीर घाइतेलाई नसार्नुहोस् र 100 वा 102 मा फोन गर्नुहोस्।\n\n",general:"शान्त रहनुहोस्, सम्भव भए तत्काल खतराबाट टाढा जानुहोस् र आपत्कालीन सेवा वा विश्वासिलो व्यक्तिलाई सम्पर्क गर्नुहोस्। उद्धारकर्तालाई आफ्नो ठेगाना र घटना बताउनुहोस्।\n\n",disclaimer:"यो सहायकले आपत्कालको गम्भीरता जाँच्न सक्दैन। विशेषज्ञ उद्धारकर्ताको निर्देशन पालना गर्नुहोस्।"
- },
- hi:{
- tag:"आपकी सुरक्षा • हमारी प्राथमिकता",welcome:"HUMAN HELP AI में आपका स्वागत है",hero:"मदद हमेशा आपके पास है।",subtitle:"एक मंच, मदद के अनेक हाथ।",gethelp:"मदद लें",sosnote:"आपातकालीन मदद और लोकेशन शेयर",soswarning:"SOS पुलिस या एम्बुलेंस को अपने-आप सूचित नहीं करता। लोकेशन की अनुमति देने के बाद आप शेयर विकल्प से भेज सकते हैं।",emergencyservices:"आपातकालीन सेवाएँ",medical:"मेडिकल / एम्बुलेंस",police:"पुलिस सहायता",fire:"दमकल और बचाव",traffic:"ट्रैफिक पुलिस",numbers:"📞 नेपाल के आपातकालीन नंबर",women:"महिला हेल्पलाइन",child:"बाल हेल्पलाइन",tourist:"पर्यटक पुलिस",numbernote:"ये नंबर नेपाल के लिए हैं। सेवा की उपलब्धता जगह के अनुसार बदल सकती है। आपातकाल में संबंधित सेवा को सीधे कॉल करें।",locationtitle:"📍 अपनी लोकेशन शेयर करें",locationdesc:"अपनी मौजूदा GPS लोकेशन प्राप्त करें और भरोसेमंद व्यक्ति के साथ मैप लिंक शेयर करें।",getlocation:"मेरी लोकेशन प्राप्त करें",sharelocation:"लोकेशन शेयर करें",locationnote:"बटन दबाने पर उस समय की लोकेशन शेयर होती है; लगातार Live Tracking नहीं।",trustedtitle:"📞 भरोसेमंद आपातकालीन संपर्क",trusteddesc:"जल्दी शेयर करने के लिए भरोसेमंद व्यक्ति का नंबर इस डिवाइस पर सेव करें।",savecontact:"संपर्क सेव करें",sharealert:"SOS अलर्ट शेयर करें",privacy:"संपर्क केवल इस डिवाइस के ब्राउज़र में सेव होता है। सर्वर पर अपलोड नहीं होता।",aititle:"🤖 HUMAN HELP AI सहायक",aidesc:"क्या हो रहा है लिखें और बुनियादी सुरक्षा मार्गदर्शन पाएं।",questionplaceholder:"अपनी आपात स्थिति बताएं...",getadvice:"सुरक्षा मार्गदर्शन लें",aidisclaimer:"यह एक बुनियादी ऑफलाइन सहायक है, जुड़ा हुआ AI मॉडल, डॉक्टर, पुलिस डिस्पैचर या आपातकालीन सेवाओं का विकल्प नहीं।",mission:"🌍 हमारा उद्देश्य",missiontext:"HUMAN HELP AI लोगों को आपातकालीन संसाधनों, सुरक्षा जानकारी और मददगार समुदायों से जोड़ता है।",footer:"मानवता की मदद के लिए ❤️",contactname:"संपर्क का नाम",contactphone:"फोन नंबर, जैसे +97798XXXXXXXX",locating:"लोकेशन प्राप्त हो रही है…",locfail:"लोकेशन नहीं मिली। अनुमति देकर फिर कोशिश करें।",saved:"भरोसेमंद संपर्क इस डिवाइस पर सेव हो गया।",nosaved:"पहले भरोसेमंद संपर्क सेव करें।",empty:"कृपया बताएं क्या हो रहा है।",urgent:"अगर किसी को तुरंत खतरा है, तो अभी संबंधित सेवा को कॉल करें: पुलिस 100, एम्बुलेंस 102, दमकल 101।\n\n",safety:"संभव हो तो सुरक्षित सार्वजनिक जगह पर जाएं। खतरा पैदा करने वाले व्यक्ति का सामना न करें। भरोसेमंद व्यक्ति से संपर्क करें और लोकेशन शेयर करें।\n\n",medicaladvice:"गंभीर चोट, सीने में दर्द, सांस लेने में कठिनाई, ज्यादा खून बहने या बेहोशी की स्थिति में तुरंत एम्बुलेंस 102 पर कॉल करें। ऑपरेटर के निर्देश मानें।\n\n",fireadvice:"आग लगने पर सुरक्षित रास्ते से तुरंत इमारत से बाहर निकलें। लिफ्ट का उपयोग न करें। सुरक्षित जगह से दमकल 101 पर कॉल करें। वापस अंदर न जाएं।\n\n",accident:"सड़क दुर्घटना में, सुरक्षित हो तो ट्रैफिक से दूर जाएं। तुरंत खतरा न हो तो गंभीर घायल व्यक्ति को न हिलाएं और 100 या 102 पर कॉल करें।\n\n",general:"शांत रहें, संभव हो तो तत्काल खतरे से दूर जाएं और आपातकालीन सेवा या भरोसेमंद व्यक्ति से संपर्क करें। मदद करने वालों को अपना सही स्थान और घटना बताएं।\n\n",disclaimer:"यह सहायक आपात स्थिति का आकलन नहीं कर सकता। पेशेवर बचावकर्मियों के निर्देश मानें।"
- }
+en:{welcome:"Welcome to HUMAN HELP AI",hero:"Help is always near you.",sub:"One platform. Every helping hand.",gethelp:"GET HELP",sosnote:"Emergency help & location sharing",soswarn:"SOS prepares a message for you to share. It does not automatically alert emergency services.",emergency:"Emergency Services",medical:"Medical / Ambulance",police:"Police Help",fire:"Fire & Rescue",traffic:"Traffic Police",child:"Child Helpline",women:"Women Helpline",emergencynote:"Nepal emergency numbers. If you are elsewhere, use your local emergency number.",locationtitle:"📍 Share Your Location",locationdesc:"Get your current coordinates and share a map link with someone you trust.",getlocation:"Get My Location",sharelocation:"Share Location",trusted:"☎️ Trusted Emergency Contact",trustdesc:"Save a contact on this device. It is not uploaded to a server.",savecontact:"Save Contact",callcontact:"Call Contact",assistant:"🤖 HUMAN HELP AI Assistant",assistantdesc:"Describe what is happening. This basic offline assistant offers general safety guidance.",send:"Send",ainote:"This is not a live AI service or medical professional. A real AI assistant requires a secure backend and API connection.",bloodtitle:"🩸 Blood Donor / Blood Request",blooddesc:"Create a request or register as a donor on this device.",submit:"Submit",missingtitle:"🔍 Missing Person Report",missingdesc:"Record details locally. For urgent cases, contact police immediately.",submitreport:"Save Report",sheltertitle:"🏠 Food, Shelter & Nearby Help",shelterdesc:"Search nearby services using your area or current location.",findsupport:"Find Support",volunteertitle:"🤝 Volunteer Registration",volunteerdesc:"Save your volunteer interest locally on this device.",register:"Register Interest",privacy:"🔐 Privacy & Important Information",privacy1:"Your saved forms and trusted contact stay in this browser on this device.",privacy2:"Forms are not sent to hospitals, police, blood banks, volunteers, or a server.",privacy3:"Location is accessed only after you press the location button and grant permission.",privacy4:"Do not rely on this website as a replacement for emergency services.",clear:"Clear locally saved data"},
+ne:{welcome:"HUMAN HELP AI मा स्वागत छ",hero:"सहयोग सधैँ तपाईंको नजिक छ।",sub:"एउटै प्लेटफर्म, सबैका लागि सहयोग।",gethelp:"सहयोग लिनुहोस्",sosnote:"आपत्कालीन सहयोग र लोकेसन साझेदारी",soswarn:"SOS ले तपाईंलाई सन्देश सेयर गर्न तयार गर्छ। यसले आफैँ आपत्कालीन सेवालाई खबर गर्दैन।",emergency:"आपत्कालीन सेवाहरू",medical:"स्वास्थ्य / एम्बुलेन्स",police:"प्रहरी सहायता",fire:"दमकल तथा उद्धार",traffic:"ट्राफिक प्रहरी",child:"बाल हेल्पलाइन",women:"महिला हेल्पलाइन",emergencynote:"नेपालका आपत्कालीन नम्बरहरू। अन्य देशमा स्थानीय नम्बर प्रयोग गर्नुहोस्।",locationtitle:"📍 आफ्नो लोकेसन सेयर गर्नुहोस्",locationdesc:"हालको लोकेसन लिएर विश्वासिलो व्यक्तिसँग नक्सा लिंक सेयर गर्नुहोस्।",getlocation:"मेरो लोकेसन",sharelocation:"लोकेसन सेयर",trusted:"☎️ विश्वासिलो आपत्कालीन सम्पर्क",trustdesc:"यो उपकरणमा सम्पर्क सुरक्षित हुन्छ; सर्भरमा पठाइँदैन।",savecontact:"सम्पर्क सुरक्षित",callcontact:"फोन गर्नुहोस्",assistant:"🤖 HUMAN HELP AI सहायक",assistantdesc:"के समस्या भएको हो लेख्नुहोस्। यो आधारभूत अफलाइन सहायकले सामान्य सुरक्षा सुझाव दिन्छ।",send:"पठाउनुहोस्",ainote:"यो प्रत्यक्ष AI सेवा वा चिकित्सक होइन। वास्तविक AI का लागि सुरक्षित ब्याकएन्ड र API चाहिन्छ।",bloodtitle:"🩸 रक्तदाता / रगत अनुरोध",blooddesc:"यस उपकरणमै रगत अनुरोध वा रक्तदाता दर्ता गर्नुहोस्।",submit:"पेश गर्नुहोस्",missingtitle:"🔍 हराएको व्यक्ति रिपोर्ट",missingdesc:"विवरण उपकरणमै सुरक्षित गर्नुहोस्। आपत्कालमा तुरुन्त प्रहरीलाई खबर गर्नुहोस्।",submitreport:"रिपोर्ट सुरक्षित",sheltertitle:"🏠 खाना, आश्रय र नजिकको सहयोग",shelterdesc:"आफ्नो क्षेत्र वा हालको लोकेसनबाट सेवा खोज्नुहोस्।",findsupport:"सहयोग खोज्नुहोस्",volunteertitle:"🤝 स्वयंसेवक दर्ता",volunteerdesc:"स्वयंसेवा गर्ने इच्छा यस उपकरणमा सुरक्षित गर्नुहोस्।",register:"इच्छा दर्ता",privacy:"🔐 गोपनीयता र महत्त्वपूर्ण जानकारी",privacy1:"फारम र सम्पर्क यस उपकरणको ब्राउजरमै रहन्छन्।",privacy2:"फारम अस्पताल, प्रहरी, रक्त बैंक वा सर्भरमा पठाइँदैन।",privacy3:"तपाईंले अनुमति दिएपछि मात्र लोकेसन लिइन्छ।",privacy4:"यो वेबसाइटलाई आपत्कालीन सेवाको विकल्प नमान्नुहोस्।",clear:"यस उपकरणमा सुरक्षित डाटा मेटाउनुहोस्"},
+hi:{welcome:"HUMAN HELP AI में आपका स्वागत है",hero:"मदद हमेशा आपके पास है।",sub:"एक प्लेटफ़ॉर्म, हर किसी के लिए मदद।",gethelp:"मदद लें",sosnote:"आपातकालीन मदद और लोकेशन शेयरिंग",soswarn:"SOS आपके लिए साझा करने का संदेश तैयार करता है। यह अपने आप आपातकालीन सेवाओं को सूचित नहीं करता।",emergency:"आपातकालीन सेवाएँ",medical:"मेडिकल / एम्बुलेंस",police:"पुलिस सहायता",fire:"अग्निशमन और बचाव",traffic:"ट्रैफिक पुलिस",child:"बाल हेल्पलाइन",women:"महिला हेल्पलाइन",emergencynote:"नेपाल के आपातकालीन नंबर। अन्य देशों में स्थानीय नंबर इस्तेमाल करें।",locationtitle:"📍 अपनी लोकेशन साझा करें",locationdesc:"अपनी लोकेशन लेकर भरोसेमंद व्यक्ति के साथ मैप लिंक साझा करें।",getlocation:"मेरी लोकेशन",sharelocation:"लोकेशन साझा करें",trusted:"☎️ भरोसेमंद आपातकालीन संपर्क",trustdesc:"संपर्क इसी डिवाइस पर सेव होगा, सर्वर पर नहीं।",savecontact:"संपर्क सेव करें",callcontact:"कॉल करें",assistant:"🤖 HUMAN HELP AI सहायक",assistantdesc:"बताएँ क्या हुआ है। यह ऑफलाइन सहायक सामान्य सुरक्षा सलाह देता है।",send:"भेजें",ainote:"यह लाइव AI सेवा या डॉक्टर नहीं है। वास्तविक AI के लिए सुरक्षित बैकएंड और API चाहिए।",bloodtitle:"🩸 रक्तदाता / रक्त अनुरोध",blooddesc:"इस डिवाइस पर रक्त अनुरोध या रक्तदाता के रूप में पंजीकरण करें।",submit:"जमा करें",missingtitle:"🔍 लापता व्यक्ति की रिपोर्ट",missingdesc:"जानकारी स्थानीय रूप से सेव करें। तुरंत खतरे में पुलिस से संपर्क करें।",submitreport:"रिपोर्ट सेव करें",sheltertitle:"🏠 भोजन, आश्रय और नज़दीकी मदद",shelterdesc:"अपने क्षेत्र या वर्तमान लोकेशन से सेवाएँ खोजें।",findsupport:"मदद खोजें",volunteertitle:"🤝 स्वयंसेवक पंजीकरण",volunteerdesc:"स्वयंसेवा की रुचि इसी डिवाइस पर सेव करें।",register:"रुचि दर्ज करें",privacy:"🔐 गोपनीयता और महत्वपूर्ण जानकारी",privacy1:"आपके फ़ॉर्म और संपर्क इसी डिवाइस के ब्राउज़र में रहते हैं।",privacy2:"फ़ॉर्म अस्पताल, पुलिस, ब्लड बैंक या सर्वर को नहीं भेजे जाते।",privacy3:"लोकेशन केवल आपकी अनुमति के बाद ली जाती है।",privacy4:"इस वेबसाइट को आपातकालीन सेवाओं का विकल्प न मानें।",clear:"स्थानीय रूप से सेव डेटा हटाएँ"}
 };
-let currentLocationLink="";
-function t(key){return (translations[document.getElementById("language").value]||translations.en)[key]||translations.en[key]||key}
-function setLanguage(lang){
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(translations[lang][k])el.textContent=translations[lang][k]});
- document.querySelectorAll("[data-placeholder]").forEach(el=>{const k=el.getAttribute("data-placeholder");el.placeholder=t(k)});
- document.getElementById("trustedName").placeholder=t("contactname");
- document.getElementById("trustedPhone").placeholder=t("contactphone");
-}
-function getPosition(){
- return new Promise((resolve,reject)=>{
-  if(!navigator.geolocation){reject(new Error("no-geo"));return}
-  navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:15000,maximumAge:0});
- });
-}
-async function getLocation(){
- const out=document.getElementById("location");out.textContent=t("locating");
- try{const p=await getPosition();currentLocationLink="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;out.textContent=currentLocationLink;}
- catch(e){out.textContent=t("locfail");}
-}
-async function shareText(payload){
- if(navigator.share){try{await navigator.share(payload);return true}catch(e){if(e.name==="AbortError")return false}}
- const textValue=(payload.title?payload.title+"\n":"")+(payload.text||"");
- try{await navigator.clipboard.writeText(textValue);alert("Message copied. Paste it into SMS or your messaging app.");return true}
- catch(e){window.prompt("Copy this emergency message:",textValue);return false}
-}
-async function shareLocation(){
- const out=document.getElementById("location");out.textContent=t("locating");
- try{const p=await getPosition();currentLocationLink="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;out.textContent=currentLocationLink;await shareText({title:"HUMAN HELP AI - Location",text:"My current location: "+currentLocationLink});}
- catch(e){out.textContent=t("locfail");}
-}
-async function sendSOS(){
- if(!confirm("Send an SOS message with your current location using your phone's share options?"))return;
- try{const p=await getPosition();currentLocationLink="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;
- const saved=JSON.parse(localStorage.getItem("humanHelpContact")||"null");
- const msg="SOS - I need emergency help. M
+function setLang(lang){const d=translations[lang]||translations.en;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});}
+$("language").addEventListener("change",e=>setLang(e.target.value));
+function getPosition(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(new Error("Location is not supported on this device."));navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:15000,maximumAge:30000})})}
+async function obtainLocation(){ $("locationStatus").textContent="Getting your location…";try{const p=await getPosition();currentMapLink=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;$("locationStatus").innerHTML=`Location ready: ${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}<br><a style="color:#e2baff" target="_blank" rel="noopener" href="${currentMapLink}">Open in Google Maps</a>`;return currentMapLink}catch(e){$("locationStatus").textContent="Could not get location. Allow location permission and try again.";return ""}}
+$("getLocation").onclick=obtainLocation;
+$("shareLocation").onclick=async()=>{const link=currentMapLink||await obtainLocation();if(!link)return;const text=`My current location: ${link}`;if(navigator.share){try{await navigator.share({title:"My location - HUMAN HELP AI",text})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);$("locationStatus").textContent="Location link copied. Paste it into a message."}else alert(text)};
+$("sos").onclick=async()=>{let link=currentMapLink||await obtainLocation();if(!link)return;const msg=`I need emergency help. My location: ${link}. Please contact me.`;if(navigator.share){try{await navigator.share({title:"HUMAN HELP AI SOS",text:msg})}catch(e){}}else{prompt("Copy and send this SOS message to your trusted contact:",msg)}};
+function save(key,obj){let arr=JSON.parse(localStorage.getItem(key)||"[]");arr.push({...obj,createdAt:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(arr))}
+$("saveContact").onclick=()=>{const name=$("contactName").value.trim(),phone=$("contactPhone").value.trim();if(!name||!phone){$("contactStatus").textContent="Enter a name and phone number.";return}localStorage.setItem("hha_contact",JSON.stringify({name,phone}));loadContact();$("contactStatus").textContent="Contact saved on this device."};
+function loadConta
