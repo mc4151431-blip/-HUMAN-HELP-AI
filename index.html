@@ -44,7 +44,17 @@ footer{text-align:center;color:#aaa;padding:25px;font-size:12px}
 <p style="color:#ff9bce;font-size:13px">Emergency Help & Location Sharing</p>
 </section>
 
-<h2>Emergency Services</h2>
+<h2>Emergency Services</h2> <div class="card">
+  <h2>📞 Trusted Emergency Contact</h2>
+  <p style="color:#aaa">Save someone you trust.</p>
+  <input id="trustedPhone"
+    type="tel"
+    placeholder="+977 98XXXXXXXX">
+  <button class="action" onclick="saveContact()">
+    Save Emergency Contact
+  </button>
+  <p id="contactStatus"></p>
+</div>
 <div class="grid">
 <a class="item" href="tel:"><span>🏥</span><b>Medical Help</b></a>
 <a class="item" href="tel:"><span>👮</span><b>Police Help</b></a>
@@ -103,9 +113,51 @@ footer{text-align:center;color:#aaa;padding:25px;font-size:12px}
 HUMAN HELP AI © 2026<br>
 Made to Help Humanity ❤️
 </footer>
+function saveContact(){
+  const phone = document.getElementById("trustedPhone").value.trim();
 
-<script>
+  if(!/^\+?[0-9]{7,15}$/.test(phone)){
+    alert("Please enter a valid phone number.");
+    return;
+  }
+
+  localStorage.setItem("trustedPhone", phone);
+
+  document.getElementById("contactStatus").textContent =
+    "Emergency contact saved successfully!";
+}
+
 function sendSOS(){
+  const phone = localStorage.getItem("trustedPhone");
+
+  if(!phone){
+    alert("Please save your emergency contact first.");
+    return;
+  }
+
+  if(!navigator.geolocation){
+    alert("Location is not supported.");
+    return;
+  }
+
+  alert("Allow location access to continue.");
+
+  navigator.geolocation.getCurrentPosition(p=>{
+    const lat = p.coords.latitude;
+    const lon = p.coords.longitude;
+
+    const map = "https://maps.google.com/?q=" + lat + "," + lon;
+
+    const msg = "🚨 EMERGENCY! I need help. My location: " + map;
+
+    window.location.href =
+      "sms:" + phone + "?body=" + encodeURIComponent(msg);
+
+  },()=>{
+    alert("Location unavailable. Call emergency services directly.");
+  },{enableHighAccuracy:true,timeout:15000});
+}
+<script>
 if(!navigator.geolocation){
 alert("Location is not supported on this device.");
 return;
