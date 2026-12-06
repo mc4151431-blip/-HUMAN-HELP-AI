@@ -4,114 +4,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b1d">
+<meta name="theme-color" content="#090512">
 <title>HUMAN HELP AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0c0915;color:white;font-family:Arial,sans-serif}
-header{padding:23px 18px;background:#171027;border-bottom:1px solid #392650}
-.logo{font-size:25px;font-weight:900;color:#c69aff}
-.tag{font-size:11px;color:#b7a8ca;letter-spacing:2px;margin-top:7px}
-main{padding:18px;max-width:650px;margin:auto}
-h2{font-size:20px}
-.welcome{color:#c9bed8;font-size:14px}
-.sos{width:145px;height:145px;border-radius:50%;border:7px solid #59202e;background:#e72d50;color:white;font-size:27px;font-weight:bold;display:block;margin:25px auto;box-shadow:0 0 35px #e72d5060}
+body{margin:0;background:#090512;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#120b20;border-bottom:1px solid #6520a8}
+.logo{font-size:25px;font-weight:900;color:#c58aff}
+.logo span{color:white}
+.tag{color:#aaa;font-size:12px;margin-top:6px}
+main{max-width:650px;margin:auto;padding:18px}
+.welcome{color:#d6b5ff;font-size:14px}
+h2{font-size:21px}
+.sos{width:145px;height:145px;border-radius:50%;border:5px solid #bd55ff;background:#7900d9;color:white;font-size:25px;font-weight:bold;box-shadow:0 0 35px #9c20ff;display:block;margin:25px auto;cursor:pointer}
 .center{text-align:center}
-.small{font-size:12px;color:#a99bb9}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.item{background:#1b1429;border:1px solid #39274f;border-radius:15px;padding:17px 12px;min-height:105px;color:white;text-align:left}
-.item span{font-size:25px;display:block;margin-bottom:12px}
-.item b{font-size:14px}
-.item p{font-size:11px;color:#b6a9c5;margin-bottom:0}
-.section{margin-top:28px}
+.item{background:#181024;border:1px solid #54247b;border-radius:14px;padding:18px 10px;text-align:center;color:white;text-decoration:none}
+.item b{display:block;margin-top:9px;font-size:14px}
+.item span{font-size:27px}
+.card{background:#181024;border:1px solid #54247b;padding:17px;border-radius:14px;margin-top:18px}
 button{cursor:pointer}
-.panel{background:#1b1429;border:1px solid #39274f;padding:17px;border-radius:14px;margin-top:13px}
-input{width:100%;padding:13px;border:1px solid #63417c;border-radius:9px;background:#100b1d;color:white;margin:8px 0}
-.action{background:#a855f7;color:white;border:0;border-radius:9px;padding:12px;width:100%;font-weight:bold}
-nav{position:sticky;bottom:0;background:#171027;padding:14px;display:flex;justify-content:space-around;border-top:1px solid #392650}
-nav a{color:#cdb5ed;text-decoration:none;font-size:12px}
-footer{text-align:center;padding:25px;color:#9b8da9;font-size:11px}
+.action{background:#8b20d9;border:0;border-radius:9px;padding:12px;color:white;font-weight:bold}
+input{width:100%;padding:13px;border-radius:9px;background:#100b1d;border:1px solid #7542a1;color:white;margin:9px 0}
+footer{text-align:center;color:#aaa;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">🌍 HUMAN HELP AI</div>
-  <div class="tag">ONE WORLD · ONE HELP · SAVE LIVES</div>
+<div class="logo">✦ HUMAN <span>HELP AI</span></div>
+<div class="tag">YOUR SAFETY • OUR PRIORITY</div>
 </header>
+
 <main>
-  <h2>Welcome to Human Help ❤️</h2>
-  <p class="welcome">Your digital assistant for safety, support and everyday needs.</p>
+<section class="center">
+<p class="welcome">Welcome to HUMAN HELP AI</p>
+<h2>Help is always near you.</h2>
+<p style="color:#aaa">One platform. Every helping hand.</p>
+<button class="sos" onclick="sendSOS()">SOS<br><small style="font-size:12px">GET HELP</small></button>
+<p style="color:#ff9bce;font-size:13px">Emergency Help & Location Sharing</p>
+</section>
 
-  <div class="center">
-    <button class="sos" onclick="sos()">SOS</button>
-    <b>EMERGENCY HELP</b>
-    <p class="small">Tap for emergency assistance options</p>
-  </div>
+<h2>Emergency Services</h2>
+<div class="grid">
+<a class="item" href="tel:"><span>🏥</span><b>Medical Help</b></a>
+<a class="item" href="tel:"><span>👮</span><b>Police Help</b></a>
+<a class="item" href="tel:"><span>🚒</span><b>Fire & Rescue</b></a>
+<a class="item" href="tel:"><span>🚑</span><b>Ambulance</b></a>
+<a class="item" href="#blood"><span>🩸</span><b>Blood Donors</b></a>
+<a class="item" href="#missing"><span>🔍</span><b>Missing Persons</b></a>
+<a class="item" href="#shelter"><span>🏠</span><b>Food & Shelter</b></a>
+<a class="item" href="#help"><span>🤝</span><b>Volunteer Help</b></a>
+</div>
 
-  <div class="section">
-    <h2>🛡️ Emergency Services</h2>
-    <div class="grid">
-      <button class="item" onclick="show('Medical Help')"><span>🏥</span><b>Medical Help</b><p>Health & first aid</p></button>
-      <button class="item" onclick="show('Police Help')"><span>👮</span><b>Police Help</b><p>Safety assistance</p></button>
-      <button class="item" onclick="show('Fire & Rescue')"><span>🚒</span><b>Fire & Rescue</b><p>Emergency support</p></button>
-      <button class="item" onclick="show('Disaster Alerts')"><span>🌪️</span><b>Disaster Alerts</b><p>Natural disasters</p></button>
-    </div>
-  </div>
+<div class="card">
+<h2>📍 Share Your Location</h2>
+<p style="color:#aaa;font-size:13px">Share your current location with someone you trust.</p>
+<button class="action" onclick="getLocation()">Get My Location</button>
+<p id="location" style="font-size:13px;word-break:break-word"></p>
+</div>
 
-  <div class="section">
-    <h2>🤝 Human Support</h2>
-    <div class="grid">
-      <button class="item" onclick="show('Blood Donors')"><span>🩸</span><b>Blood Donors</b><p>Find blood support</p></button>
-      <button class="item" onclick="show('Missing Persons')"><span>🔎</span><b>Missing Persons</b><p>Find missing people</p></button>
-      <button class="item" onclick="show('Food & Shelter')"><span>🏠</span><b>Food & Shelter</b><p>Find basic support</p></button>
-      <button class="item" onclick="show('Volunteer Help')"><span>🤲</span><b>Volunteer Help</b><p>Help your community</p></button>
-    </div>
-  </div>
+<div class="card" id="help">
+<h2>🤖 HUMAN HELP AI Assistant</h2>
+<p style="color:#aaa">Tell us what kind of help you need.</p>
+<input id="question" placeholder="Describe your emergency...">
+<button class="action" onclick="helpMe()">Get Help</button>
+<p id="answer" style="color:#d6b5ff"></p>
+</div>
 
-  <div class="section">
-    <h2>🤖 AI Assistant</h2>
-    <div class="panel">
-      <p>Ask HUMAN HELP AI</p>
-      <input id="question" placeholder="How can I help you?">
-      <button class="action" onclick="ask()">Ask Assistant</button>
-      <p id="answer" class="small">Your assistant is ready.</p>
-    </div>
-  </div>
+<div class="card" id="blood">
+<h2>🩸 Blood Donor Help</h2>
+<p style="color:#aaa">Find or request blood donors.</p>
+<input placeholder="Blood group">
+<input placeholder="City / Location">
+<button class="action" onclick="alert('Blood donor registration will be available after backend setup.')">Request Blood</button>
+</div>
 
-  <div class="section">
-    <h2>🌍 More Services</h2>
-    <div class="grid">
-      <button class="item" onclick="show('Education')"><span>📚</span><b>Education</b></button>
-      <button class="item" onclick="show('Jobs')"><span>💼</span><b>Jobs</b></button>
-      <button class="item" onclick="show('Family Safety')"><span>👨‍👩‍👧</span><b>Family Safety</b></button>
-      <button class="item" onclick="show('Animal Rescue')"><span>🐕</span><b>Animal Rescue</b></button>
-    </div>
-  </div>
+<div class="card" id="missing">
+<h2>🔍 Missing Persons</h2>
+<p style="color:#aaa">Missing person reporting and search support.</p>
+<input placeholder="Person's name">
+<input placeholder="Last known location">
+<button class="action" onclick="alert('Missing person reporting requires a secure backend.')">Submit Report</button>
+</div>
+
+<div class="card" id="shelter">
+<h2>🏠 Food & Shelter</h2>
+<p style="color:#aaa">Support for people needing food and safe shelter.</p>
+<button class="action" onclick="alert('Local support directory will be connected soon.')">Find Support</button>
+</div>
+
+<div class="card">
+<h2>🌍 Our Mission</h2>
+<p style="color:#bbb">HUMAN HELP AI connects people with emergency resources, safety information and helping communities around the world.</p>
+</div>
 </main>
 
-<nav>
-<a href="#">🏠 Home</a>
-<a href="#question">🤖 AI</a>
-<a href="#" onclick="show('Help Center')">🤝 Help</a>
-<a href="#" onclick="show('Profile')">👤 Profile</a>
-</nav>
-
-<footer>HUMAN HELP AI © 2026<br>One World · One Help · Save Lives</footer>
+<footer>
+HUMAN HELP AI © 2026<br>
+Made to Help Humanity ❤️
+</footer>
 
 <script>
-function show(name){
- alert(name + "\n\nThis service is part of the HUMAN HELP AI prototype. Real service connections are coming soon.");
+function sendSOS(){
+if(!navigator.geolocation){
+alert("Location is not supported on this device.");
+return;
 }
-function sos(){
- alert("EMERGENCY SOS\n\nThis is a demo only. No emergency message or location has been sent. Please contact your local emergency service directly if you need immediate help.");
+navigator.geolocation.getCurrentPosition(async p=>{
+const link="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;
+const msg="I need emergency help. My location: "+link;
+if(navigator.share){
+try{await navigator.share({title:"HUMAN HELP AI SOS",text:msg});}
+catch(e){}
+}else{
+alert(msg);
 }
-function ask(){
- const q=document.getElementById('question').value.trim();
- document.getElementById('answer').textContent=q
- ? "Thank you for your question. AI connection will be added in the next development phase."
- : "Please enter your question first.";
+},()=>alert("Location unavailable. Please allow location access or contact local emergency services directly."));
+}
+function getLocation(){
+const out=document.getElementById("location");
+out.textContent="Getting location...";
+navigator.geolocation.getCurrentPosition(p=>{
+const link="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;
+out.innerHTML='<a style="color:#c58aff" target="_blank" href="'+link+'">Open my location in Maps</a>';
+},()=>out.textContent="Location unavailable. Check your permission settings.");
+}
+function helpMe(){
+const q=document.getElementById("question").value.trim();
+const a=document.getElementById("answer");
+if(!q){a.textContent="Please describe what help you need.";return;}
+a.textContent="If you are in immediate danger, contact local emergency services now. This demo does not have a connected AI service yet. Please use the emergency services and location sharing options above.";
 }
 </script>
 </body>
-        </html>
-        
+</html>
